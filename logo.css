@@ -1,0 +1,443 @@
+  .futuristic-marker {
+    /* Fixed Dimensions */
+    width: 50px;
+    height: 50px;
+    
+    /* Layout */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    
+    /* Define Colors here for easy editing */
+    --marker-cyan: #00f2ff;
+    --marker-purple: #7000ff;
+  }
+
+  /* The Main Pin Shape */
+  .marker-shell {
+    position: relative;
+    width: 60%;
+    height: 60%;
+    background: rgba(0, 242, 255, 0.1);
+    border: 1.5px solid var(--marker-cyan);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
+    z-index: 2;
+  }
+
+  /* Glowing Inner Core */
+  .marker-shell::after {
+    content: '';
+    position: absolute;
+    width: 30%;
+    height: 30%;
+    background: #fff;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 8px #fff, 0 0 15px var(--marker-cyan);
+    animation: marker-pulse 1.5s infinite ease-in-out;
+  }
+
+  /* Rotating Outer Orbit */
+  .marker-orbit {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px dashed var(--marker-purple);
+    border-radius: 50%;
+    animation: marker-rotate 4s linear infinite;
+    opacity: 0.7;
+  }
+
+  /* Ground Glow Effect */
+  .marker-base {
+    position: absolute;
+    bottom: -5px;
+    width: 70%;
+    height: 10%;
+    background: radial-gradient(circle, var(--marker-cyan), transparent 80%);
+    filter: blur(3px);
+    opacity: 0.5;
+  }
+
+  /* Animations */
+  @keyframes marker-pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.7; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  }
+
+  @keyframes marker-rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+
+
+
+/* 2 */
+  .donate-icon-wrapper {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent; /* Ensures no background */
+  }
+
+  .neo-donate {
+    --neon-green: #00ffcc; /* Standard "money/donate" tech color */
+    --neon-blue: #00a2ff;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Rotating "Transaction" Ring */
+  .orbit-ring {
+    position: absolute;
+    width: 95%;
+    height: 95%;
+    border: 1px solid var(--neon-green);
+    border-top-color: transparent;
+    border-radius: 50%;
+    opacity: 0.4;
+    animation: rotate-donate 3s linear infinite;
+  }
+
+  /* The Floating Digital Card */
+  .card-body {
+    position: relative;
+    width: 60%;
+    height: 40%;
+    background: rgba(0, 255, 204, 0.1);
+    border: 1.5px solid var(--neon-green);
+    border-radius: 4px;
+    backdrop-filter: blur(2px);
+    transform: perspective(100px) rotateX(20deg) rotateY(-10deg);
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    padding: 4px;
+    animation: float-card 2s ease-in-out infinite;
+  }
+
+  /* Decorative "Data" lines on the card */
+  .card-line {
+    width: 40%;
+    height: 2px;
+    background: var(--neon-blue);
+    box-shadow: 0 0 5px var(--neon-blue);
+    border-radius: 2px;
+  }
+
+  .card-chip {
+    align-self: flex-end;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 1px;
+    box-shadow: 0 0 8px white;
+    animation: chip-blink 1s infinite alternate;
+  }
+
+  /* Bottom Glow/Shadow */
+  .glow-base {
+    position: absolute;
+    bottom: 10%;
+    width: 50%;
+    height: 6px;
+    background: radial-gradient(ellipse, var(--neon-green), transparent 80%);
+    filter: blur(3px);
+    opacity: 0.5;
+  }
+
+  /* Animations */
+  @keyframes rotate-donate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes float-card {
+    0%, 100% { transform: perspective(100px) rotateX(20deg) rotateY(-10deg) translateY(0); }
+    50% { transform: perspective(100px) rotateX(15deg) rotateY(-5deg) translateY(-4px); }
+  }
+
+  @keyframes chip-blink {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+  }
+
+  /* Hover interactivity */
+  .donate-icon-wrapper:hover .card-body {
+    filter: brightness(1.4);
+    border-color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  /* 3 */
+  .meta-loop::before {
+    /* Increase these to match the padding above */
+    border-left: 4px solid var(--meta-blue);
+    border-right: 4px solid var(--meta-purple);
+    /* ... rest of your code ... */
+  }
+
+  .meta-icon-wrapper {
+  /* Set fixed dimensions */
+  width: 50px;
+  height: 50px;
+  
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+}
+
+.neo-meta {
+  --meta-blue: #0081fb;
+  --meta-purple: #af39ff;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* The Infinity Loop */
+.meta-loop {
+  position: relative;
+  width: 80%;
+  height: 40%;
+  border-radius: 50px; 
+  
+  /* Masking logic for transparent center */
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: destination-out;
+  
+  /* Thickness of the loop - adjusted for 50px scale */
+  padding: 2.5px; 
+  background: linear-gradient(135deg, var(--meta-blue), var(--meta-purple));
+  
+  /* 3D Torsion Effect */
+  transform: perspective(100px) rotateX(10deg);
+  box-shadow: 0 0 8px rgba(0, 129, 251, 0.4);
+  animation: meta-float 3s ease-in-out infinite;
+}
+
+/* The "Cross" intersection */
+.meta-loop::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15%;
+  height: 110%;
+  background: transparent;
+  /* Thinner borders for the 50px size */
+  border-left: 2.5px solid var(--meta-blue);
+  border-right: 2.5px solid var(--meta-purple);
+  transform: translate(-50%, -50%) rotate(45deg);
+  filter: blur(0.5px);
+  opacity: 0.8;
+}
+
+/* Background Glow */
+.meta-glow {
+  position: absolute;
+  width: 50%;
+  height: 20%;
+  background: var(--meta-blue);
+  filter: blur(8px);
+  opacity: 0.3;
+  z-index: -1;
+  animation: pulse-glow 2s infinite alternate;
+}
+
+/* Animations */
+@keyframes meta-float {
+  0%, 100% { 
+    transform: perspective(100px) rotateX(10deg) translateY(0); 
+    filter: hue-rotate(0deg); 
+  }
+  50% { 
+    transform: perspective(100px) rotateX(25deg) translateY(-2px); 
+    filter: hue-rotate(15deg); 
+  }
+}
+
+@keyframes pulse-glow {
+  from { opacity: 0.2; transform: scale(1); }
+  to { opacity: 0.4; transform: scale(1.2); }
+}
+
+/* Hover Interaction */
+.meta-icon-wrapper:hover .meta-loop {
+  filter: brightness(1.3) saturate(1.2);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+
+
+/* 4 */
+.donate-logo-container {
+    position: relative;
+    width: 90px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* Sits box on the "ground" */
+    overflow: hidden; /* Keeps hand animation within bounds */
+    background: #f0f0f0; /* Optional bg for visibility */
+    font-family: sans-serif;
+  }
+
+  /* -----------------------------------------------------------
+     DIV 1: THE BOX (Base & Shadow)
+     ----------------------------------------------------------- */
+  .box {
+    position: relative;
+    width: 60px;
+    height: 45px;
+    background: #a1704e; /* Brown */
+    border-radius: 4px;
+    z-index: 2;
+    box-shadow: inset 0 -3px 0 rgba(0,0,0,0.1);
+  }
+
+  /* Ground Shadow */
+  .box::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 10%;
+    width: 80%;
+    height: 5px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+    filter: blur(1px);
+    z-index: -1;
+  }
+
+  /* -----------------------------------------------------------
+     DIV 2: SLOT & TAG (Opening and Label)
+     ----------------------------------------------------------- */
+  .slot-tag {
+    position: absolute;
+    top: -5px; /* Sits slightly above brown box */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* The Slot (Opening on top) */
+  .slot-tag::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 6px;
+    background: #805335; /* Darker brown */
+    border-radius: 10px;
+    box-shadow: inset 0 2px 2px rgba(0,0,0,0.2);
+  }
+
+  /* The Tag (DONATE) */
+  .slot-tag::after {
+    content: 'DONATE';
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    color: #a1704e;
+    font-size: 8px;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+
+  /* -----------------------------------------------------------
+     DIV 3: HAND & COIN (Animation)
+     ----------------------------------------------------------- */
+  .hand-coin {
+    position: absolute;
+    top: -30px; /* Start position above box */
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    z-index: 1; /* Moves behind slot/tag and brown box top */
+    transform: translateX(-50%);
+    animation: drop-coin 2.5s infinite ease-in-out;
+  }
+
+  /* The Arm/Hand (Simple angled rectangle) */
+  .hand-coin::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 12px;
+    background: #f5cbad; /* Skin tone */
+    border-radius: 6px 0 0 6px;
+    transform: rotate(25deg);
+  }
+
+  /* The Coin (Gold circle) */
+  .hand-coin::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 5px;
+    width: 14px;
+    height: 14px;
+    background: #ffd700; /* Gold */
+    border-radius: 50%;
+    border: 1.5px solid #e6c200;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+
+  /* -----------------------------------------------------------
+     ANIMATION KEYFRAMES
+     ----------------------------------------------------------- */
+  @keyframes drop-coin {
+    0% {
+      /* Initial state: high, invisible */
+      transform: translateX(-50%) translateY(-20px);
+      opacity: 0;
+    }
+    15% {
+      /* Appear */
+      opacity: 1;
+    }
+    40% {
+      /* Dropping down towards the slot */
+      transform: translateX(-50%) translateY(18px);
+    }
+    50%, 100% {
+      /* Fully dropped (disappears behind slot top) */
+      transform: translateX(-50%) translateY(35px);
+      opacity: 0;
+    }
+  }

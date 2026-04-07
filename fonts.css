@@ -1,0 +1,50 @@
+/* title style */
+.navbar h1{
+    font-family: inherit
+    font-optical-sizing: auto;
+    font-weight: 800;
+    font-style: normal;
+    color: white
+}
+/* links centralization */
+.links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+/* general nav style */
+.cont1 {
+    font-family: inherit
+    font-optical-sizing: auto;
+    font-style: normal;
+    color: white;
+}
+/* specific nav style */
+.home{
+    font-weight: 800;
+    font-size: 12px;
+}
+.beyound{
+    font-weight: 800;
+    font-size: 12px;
+}
+.why{
+    font-weight: 800;
+    font-size: 12px;
+}
+.library{
+    font-weight: 800;
+    font-size: 12px;
+}
+.about-us{
+    font-weight: 800;
+    font-size: 12px;
+}
+.combine{
+    word-spacing: 0px;
+}
+.textControl1{
+    font-size: smaller;
+    font-weight: 800;
+}
